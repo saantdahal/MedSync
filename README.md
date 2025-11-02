@@ -75,8 +75,8 @@ Follow these instructions to get a copy of the project up and running on your lo
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/your-username/medsync-plus.git
-cd medsync-plus
+https://github.com/saantdahal/MedSyncPlus.git
+cd MedSyncPlus
 ```
 
 2. **Backend Setup**
