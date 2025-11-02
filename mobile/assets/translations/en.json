@@ -1,0 +1,265 @@
+{
+  "app_name": "MedSyncPlus",
+  "welcome": "Welcome to MedSyncPlus",
+  "app_description": "Your complete healthcare companion",
+  
+  "common": {
+    "ok": "OK",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "add": "Add",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Done",
+    "continue": "Continue",
+    "logout": "Logout",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Info",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "apply": "Apply"
+  },
+
+  "auth": {
+    "login": "Login",
+    "signup": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "phone": "Phone Number",
+    "full_name": "Full Name",
+    "forgot_password": "Forgot Password?",
+    "reset_password": "Reset Password",
+    "remember_me": "Remember Me",
+    "no_account": "Don't have an account?",
+    "already_account": "Already have an account?",
+    "sign_in": "Sign In",
+    "create_account": "Create Account",
+    "invalid_email": "Please enter a valid email",
+    "password_mismatch": "Passwords do not match",
+    "password_too_short": "Password must be at least 6 characters",
+    "login_success": "Login successful",
+    "logout_success": "Logged out successfully"
+  },
+
+  "home": {
+    "title": "Home",
+    "welcome_message": "Welcome back!",
+    "quick_access": "Quick Access",
+    "appointments": "Appointments",
+    "medical_records": "Medical Records",
+    "prescriptions": "Prescriptions",
+    "health_metrics": "Health Metrics",
+    "upcoming": "Upcoming",
+    "recent": "Recent"
+  },
+
+  "appointments": {
+    "title": "Appointments",
+    "book_appointment": "Book Appointment",
+    "view_appointments": "View Appointments",
+    "cancel_appointment": "Cancel Appointment",
+    "date": "Date",
+    "time": "Time",
+    "doctor": "Doctor",
+    "hospital": "Hospital",
+    "clinic": "Clinic",
+    "department": "Department",
+    "reason": "Reason for Visit",
+    "status": "Status",
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "no_appointments": "No appointments scheduled",
+    "appointment_booked": "Appointment booked successfully",
+    "appointment_cancelled": "Appointment cancelled successfully"
+  },
+
+  "medical_records": {
+    "title": "Medical Records",
+    "view_records": "View Records",
+    "upload_record": "Upload Record",
+    "download_record": "Download Record",
+    "record_type": "Record Type",
+    "report": "Report",
+    "test_result": "Test Result",
+    "diagnosis": "Diagnosis",
+    "discharge_summary": "Discharge Summary",
+    "uploaded_date": "Uploaded Date",
+    "document": "Document",
+    "no_records": "No medical records found"
+  },
+
+  "prescriptions": {
+    "title": "Prescriptions",
+    "active_prescriptions": "Active Prescriptions",
+    "past_prescriptions": "Past Prescriptions",
+    "medicine_name": "Medicine Name",
+    "dosage": "Dosage",
+    "frequency": "Frequency",
+    "duration": "Duration",
+    "prescribed_by": "Prescribed By",
+    "issued_date": "Issued Date",
+    "expiry_date": "Expiry Date",
+    "refill_request": "Request Refill",
+    "no_prescriptions": "No prescriptions found"
+  },
+
+  "health_metrics": {
+    "title": "Health Metrics",
+    "blood_pressure": "Blood Pressure",
+    "heart_rate": "Heart Rate",
+    "temperature": "Temperature",
+    "weight": "Weight",
+    "height": "Height",
+    "bmi": "BMI",
+    "blood_sugar": "Blood Sugar",
+    "cholesterol": "Cholesterol",
+    "add_metric": "Add Metric",
+    "edit_metric": "Edit Metric",
+    "metric_added": "Health metric added successfully",
+    "metric_updated": "Health metric updated successfully",
+    "systolic": "Systolic",
+    "diastolic": "Diastolic",
+    "unit": "Unit",
+    "reading_date": "Reading Date"
+  },
+
+  "doctors": {
+    "title": "Doctors",
+    "specialization": "Specialization",
+    "experience": "Experience",
+    "rating": "Rating",
+    "availability": "Availability",
+    "qualifications": "Qualifications",
+    "bio": "Biography",
+    "contact": "Contact",
+    "view_profile": "View Profile",
+    "book_appointment": "Book Appointment",
+    "no_doctors": "No doctors found"
+  },
+
+  "hospitals": {
+    "title": "Hospitals & Clinics",
+    "search_hospital": "Search Hospital",
+    "location": "Location",
+    "address": "Address",
+    "phone_number": "Phone Number",
+    "email_address": "Email Address",
+    "services": "Services",
+    "visiting_hours": "Visiting Hours",
+    "distance": "Distance",
+    "directions": "Get Directions",
+    "call": "Call",
+    "no_hospitals": "No hospitals found"
+  },
+
+  "profile": {
+    "title": "Profile",
+    "personal_info": "Personal Information",
+    "edit_profile": "Edit Profile",
+    "change_password": "Change Password",
+    "emergency_contact": "Emergency Contact",
+    "blood_group": "Blood Group",
+    "allergies": "Allergies",
+    "medical_history": "Medical History",
+    "emergency_number": "Emergency Number",
+    "gender": "Gender",
+    "date_of_birth": "Date of Birth",
+    "age": "Age",
+    "address": "Address",
+    "city": "City",
+    "state": "State",
+    "country": "Country",
+    "pincode": "Pin Code",
+    "profile_updated": "Profile updated successfully"
+  },
+
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "privacy": "Privacy",
+    "notifications": "Notifications",
+    "language": "Language",
+    "theme": "Theme",
+    "dark_mode": "Dark Mode",
+    "light_mode": "Light Mode",
+    "notifications_enabled": "Notifications Enabled",
+    "appointment_reminders": "Appointment Reminders",
+    "medication_reminders": "Medication Reminders",
+    "health_tips": "Health Tips",
+    "about_app": "About App",
+    "version": "Version",
+    "privacy_policy": "Privacy Policy",
+    "terms_conditions": "Terms & Conditions",
+    "feedback": "Send Feedback",
+    "clear_data": "Clear Data"
+  },
+
+  "messages": {
+    "title": "Messages",
+    "chat": "Chat",
+    "consultation": "Consultation",
+    "send_message": "Send Message",
+    "type_message": "Type your message here...",
+    "message_sent": "Message sent successfully",
+    "no_messages": "No messages yet",
+    "start_conversation": "Start a conversation"
+  },
+
+  "notifications": {
+    "title": "Notifications",
+    "appointment_reminder": "Appointment Reminder",
+    "prescription_refill": "Prescription Refill Reminder",
+    "health_report": "Health Report Available",
+    "new_message": "New Message",
+    "appointment_confirmation": "Appointment Confirmed",
+    "appointment_cancellation": "Appointment Cancelled",
+    "test_result": "Test Result Available",
+    "clear_all": "Clear All"
+  },
+
+  "emergency": {
+    "title": "Emergency",
+    "call_ambulance": "Call Ambulance",
+    "emergency_contacts": "Emergency Contacts",
+    "nearby_hospitals": "Nearby Hospitals",
+    "emergency_services": "Emergency Services",
+    "blood_bank": "Blood Bank",
+    "poison_control": "Poison Control"
+  },
+
+  "validation": {
+    "field_required": "This field is required",
+    "invalid_input": "Invalid input",
+    "network_error": "Network error. Please try again.",
+    "server_error": "Server error. Please try again later.",
+    "something_went_wrong": "Something went wrong",
+    "please_try_again": "Please try again"
+  },
+
+  "success_messages": {
+    "operation_success": "Operation successful",
+    "saved_successfully": "Saved successfully",
+    "updated_successfully": "Updated successfully",
+    "deleted_successfully": "Deleted successfully",
+    "created_successfully": "Created successfully"
+  },
+
+  "error_messages": {
+    "session_expired": "Your session has expired. Please login again.",
+    "unauthorized": "You are not authorized to perform this action",
+    "not_found": "Resource not found",
+    "already_exists": "This already exists",
+    "invalid_credentials": "Invalid email or password"
+  }
+}

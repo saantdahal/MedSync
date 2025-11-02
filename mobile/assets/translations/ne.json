@@ -1,0 +1,265 @@
+{
+  "app_name": "मेडसिंकप्लस",
+  "welcome": "मेडसिंकप्लसमा स्वागत छ",
+  "app_description": "तपाईंको सम्पूर्ण स्वास्थ्य सहयोगी",
+  
+  "common": {
+    "ok": "ठिक छ",
+    "cancel": "रद्द गर्नुहोस्",
+    "save": "बचाउनुहोस्",
+    "edit": "सम्पादन गर्नुहोस्",
+    "delete": "हटाउनुहोस्",
+    "add": "थप्नुहोस्",
+    "close": "बन्द गर्नुहोस्",
+    "back": "पछाडि",
+    "next": "अगाडि",
+    "skip": "छोड्नुहोस्",
+    "done": "सम्पन्न",
+    "continue": "जारी राख्नुहोस्",
+    "logout": "बाहिर निस्कनुहोस्",
+    "loading": "लोड हो रहेको छ...",
+    "error": "त्रुटि",
+    "success": "सफल",
+    "warning": "चेतावनी",
+    "info": "जानकारी",
+    "search": "खोज्नुहोस्",
+    "filter": "फिल्टर गर्नुहोस्",
+    "clear": "साफ गर्नुहोस्",
+    "apply": "लागू गर्नुहोस्"
+  },
+
+  "auth": {
+    "login": "लगइन गर्नुहोस्",
+    "signup": "नयाँ खाता खोल्नुहोस्",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "confirm_password": "पासवर्ड पुष्टि गर्नुहोस्",
+    "phone": "फोन नम्बर",
+    "full_name": "पूरा नाम",
+    "forgot_password": "पासवर्ड भुल्नुभयो?",
+    "reset_password": "पासवर्ड रिसेट गर्नुहोस्",
+    "remember_me": "मलाई याद राख्नुहोस्",
+    "no_account": "खाता नभएको हो?",
+    "already_account": "पहिले नै खाता छ?",
+    "sign_in": "साइन इन गर्नुहोस्",
+    "create_account": "खाता बनाउनुहोस्",
+    "invalid_email": "कृपया वैध ईमेल प्रविष्ट गर्नुहोस्",
+    "password_mismatch": "पासवर्ड मेल खाएको छैन",
+    "password_too_short": "पासवर्ड कम्तिमा ६ वर्ण हुनुपर्छ",
+    "login_success": "लगइन सफल",
+    "logout_success": "सफलतापूर्वक लगआउट भयो"
+  },
+
+  "home": {
+    "title": "गृह",
+    "welcome_message": "फेरि स्वागत छ!",
+    "quick_access": "द्रुत पहुँच",
+    "appointments": "भेटघाट",
+    "medical_records": "चिकित्सा रेकर्ड",
+    "prescriptions": "ओषधि पत्र",
+    "health_metrics": "स्वास्थ्य मेट्रिक्स",
+    "upcoming": "आसन्न",
+    "recent": "हालको"
+  },
+
+  "appointments": {
+    "title": "भेटघाट",
+    "book_appointment": "भेटघाट बुक गर्नुहोस्",
+    "view_appointments": "भेटघाट हेर्नुहोस्",
+    "cancel_appointment": "भेटघाट रद्द गर्नुहोस्",
+    "date": "मिति",
+    "time": "समय",
+    "doctor": "डाक्टर",
+    "hospital": "अस्पताल",
+    "clinic": "क्लिनिक",
+    "department": "विभाग",
+    "reason": "भेटको कारण",
+    "status": "स्थिति",
+    "pending": "प्रतीक्षारत",
+    "confirmed": "पुष्टि गरिएको",
+    "completed": "सम्पन्न",
+    "cancelled": "रद्द गरिएको",
+    "no_appointments": "कुनै भेटघाट तालिकाबद्ध गरिएको छैन",
+    "appointment_booked": "भेटघाट सफलतापूर्वक बुक गरिएको",
+    "appointment_cancelled": "भेटघाट सफलतापूर्वक रद्द गरिएको"
+  },
+
+  "medical_records": {
+    "title": "चिकित्सा रेकर्ड",
+    "view_records": "रेकर्ड हेर्नुहोस्",
+    "upload_record": "रेकर्ड अपलोड गर्नुहोस्",
+    "download_record": "रेकर्ड डाउनलोड गर्नुहोस्",
+    "record_type": "रेकर्ड प्रकार",
+    "report": "प्रतिवेदन",
+    "test_result": "परीक्षा परिणाम",
+    "diagnosis": "निदान",
+    "discharge_summary": "डिस्चार्ज सारांश",
+    "uploaded_date": "अपलोड मिति",
+    "document": "कागजात",
+    "no_records": "कुनै चिकित्सा रेकर्ड भेटिएन"
+  },
+
+  "prescriptions": {
+    "title": "ओषधि पत्र",
+    "active_prescriptions": "सक्रिय ओषधि पत्र",
+    "past_prescriptions": "विगतको ओषधि पत्र",
+    "medicine_name": "औषधि नाम",
+    "dosage": "मात्रा",
+    "frequency": "आवृत्ति",
+    "duration": "अवधि",
+    "prescribed_by": "द्वारा निर्धारित",
+    "issued_date": "जारी मिति",
+    "expiry_date": "म्याद सकिने मिति",
+    "refill_request": "रिफिल अनुरोध",
+    "no_prescriptions": "कुनै ओषधि पत्र भेटिएन"
+  },
+
+  "health_metrics": {
+    "title": "स्वास्थ्य मेट्रिक्स",
+    "blood_pressure": "रक्तचाप",
+    "heart_rate": "हृदय गति",
+    "temperature": "तापमान",
+    "weight": "वजन",
+    "height": "उचाई",
+    "bmi": "बीएमआई",
+    "blood_sugar": "रक्त शर्करा",
+    "cholesterol": "कोलेस्ट्रल",
+    "add_metric": "मेट्रिक थप्नुहोस्",
+    "edit_metric": "मेट्रिक सम्पादन गर्नुहोस्",
+    "metric_added": "स्वास्थ्य मेट्रिक सफलतापूर्वक थप गरिएको",
+    "metric_updated": "स्वास्थ्य मेट्रिक सफलतापूर्वक अपडेट गरिएको",
+    "systolic": "सिस्टलिक",
+    "diastolic": "डायस्टलिक",
+    "unit": "एकाइ",
+    "reading_date": "पढाइ मिति"
+  },
+
+  "doctors": {
+    "title": "डाक्टरहरू",
+    "specialization": "विशेषज्ञता",
+    "experience": "अनुभव",
+    "rating": "मूल्याङ्कन",
+    "availability": "उपलब्धता",
+    "qualifications": "योग्यताहरू",
+    "bio": "जीवनी",
+    "contact": "संपर्क",
+    "view_profile": "प्रोफाइल हेर्नुहोस्",
+    "book_appointment": "भेटघाट बुक गर्नुहोस्",
+    "no_doctors": "कुनै डाक्टर भेटिएन"
+  },
+
+  "hospitals": {
+    "title": "अस्पताल र क्लिनिकहरू",
+    "search_hospital": "अस्पताल खोज्नुहोस्",
+    "location": "स्थान",
+    "address": "ठेगाना",
+    "phone_number": "फोन नम्बर",
+    "email_address": "ईमेल ठेगाना",
+    "services": "सेवाहरू",
+    "visiting_hours": "भेट समय",
+    "distance": "दूरी",
+    "directions": "दिशा पाउनुहोस्",
+    "call": "कल गर्नुहोस्",
+    "no_hospitals": "कुनै अस्पताल भेटिएन"
+  },
+
+  "profile": {
+    "title": "प्रोफाइल",
+    "personal_info": "व्यक्तिगत जानकारी",
+    "edit_profile": "प्रोफाइल सम्पादन गर्नुहोस्",
+    "change_password": "पासवर्ड परिवर्तन गर्नुहोस्",
+    "emergency_contact": "आपतकालीन संपर्क",
+    "blood_group": "रक्त समूह",
+    "allergies": "एलर्जी",
+    "medical_history": "चिकित्सा इतिहास",
+    "emergency_number": "आपतकालीन नम्बर",
+    "gender": "लिङ्ग",
+    "date_of_birth": "जन्म मिति",
+    "age": "उमेर",
+    "address": "ठेगाना",
+    "city": "शहर",
+    "state": "राज्य",
+    "country": "देश",
+    "pincode": "पिन कोड",
+    "profile_updated": "प्रोफाइल सफलतापूर्वक अपडेट गरिएको"
+  },
+
+  "settings": {
+    "title": "सेटिङहरू",
+    "general": "सामान्य",
+    "privacy": "गोपनीयता",
+    "notifications": "सूचनाहरू",
+    "language": "भाषा",
+    "theme": "थिम",
+    "dark_mode": "अन्धकार मोड",
+    "light_mode": "हल्का मोड",
+    "notifications_enabled": "सूचनाहरू सक्षम गरिएको",
+    "appointment_reminders": "भेटघाट स्मरणीयहरू",
+    "medication_reminders": "औषधि स्मरणीयहरू",
+    "health_tips": "स्वास्थ्य सुझाव",
+    "about_app": "अ्याप सम्बन्धी",
+    "version": "संस्करण",
+    "privacy_policy": "गोपनीयता नीति",
+    "terms_conditions": "शर्त र सुविधाहरू",
+    "feedback": "प्रतिक्रिया पठाउनुहोस्",
+    "clear_data": "डेटा साफ गर्नुहोस्"
+  },
+
+  "messages": {
+    "title": "संदेशहरू",
+    "chat": "च्याट",
+    "consultation": "परामर्श",
+    "send_message": "संदेश पठाउनुहोस्",
+    "type_message": "आफनो संदेश यहाँ टाइप गर्नुहोस्...",
+    "message_sent": "संदेश सफलतापूर्वक पठाइयो",
+    "no_messages": "अभी कुनै संदेश छैन",
+    "start_conversation": "वार्तालाप शुरु गर्नुहोस्"
+  },
+
+  "notifications": {
+    "title": "सूचनाहरू",
+    "appointment_reminder": "भेटघाट स्मरणीय",
+    "prescription_refill": "ओषधि पत्र रिफिल स्मरणीय",
+    "health_report": "स्वास्थ्य प्रतिवेदन उपलब्ध",
+    "new_message": "नयाँ संदेश",
+    "appointment_confirmation": "भेटघाट पुष्टि गरिएको",
+    "appointment_cancellation": "भेटघाट रद्द गरिएको",
+    "test_result": "परीक्षा परिणाम उपलब्ध",
+    "clear_all": "सबै हटाउनुहोस्"
+  },
+
+  "emergency": {
+    "title": "आपतकाल",
+    "call_ambulance": "एम्बुलेन्स बोलाउनुहोस्",
+    "emergency_contacts": "आपतकालीन संपर्कहरू",
+    "nearby_hospitals": "नजिकै अस्पताल",
+    "emergency_services": "आपतकालीन सेवाहरू",
+    "blood_bank": "रक्त बैंक",
+    "poison_control": "विष नियंत्रण"
+  },
+
+  "validation": {
+    "field_required": "यो क्षेत्र आवश्यक छ",
+    "invalid_input": "अमान्य इनपुट",
+    "network_error": "नेटवर्क त्रुटि। कृपया फेरि प्रयास गर्नुहोस्।",
+    "server_error": "सर्भर त्रुटि। कृपया पछि प्रयास गर्नुहोस्।",
+    "something_went_wrong": "केही गलत भयो",
+    "please_try_again": "कृपया फेरि प्रयास गर्नुहोस्"
+  },
+
+  "success_messages": {
+    "operation_success": "अपरेशन सफल",
+    "saved_successfully": "सफलतापूर्वक बचाइयो",
+    "updated_successfully": "सफलतापूर्वक अपडेट गरिएको",
+    "deleted_successfully": "सफलतापूर्वक हटाइयो",
+    "created_successfully": "सफलतापूर्वक बनाइयो"
+  },
+
+  "error_messages": {
+    "session_expired": "तपाईंको सत्र समाप्त भयो। कृपया फेरि लगइन गर्नुहोस्।",
+    "unauthorized": "तपाई यो कार्य गर्न अधिकृत हुनुहुन्न",
+    "not_found": "संसाधन भेटिएन",
+    "already_exists": "यो पहिले नै अस्तित्वमा छ",
+    "invalid_credentials": "अमान्य ईमेल वा पासवर्ड"
+  }
+}

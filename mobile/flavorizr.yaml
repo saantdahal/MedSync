@@ -1,0 +1,44 @@
+flavors:
+  development:
+    app:
+      name: "MedSyncPlus Dev"
+      bundleId: "com.medsyncplus.dev"
+    android:
+      applicationId: "com.medsyncplus.dev"
+      versionCode: 1
+      versionName: "0.1.0-dev"
+    ios:
+      bundleId: "com.medsyncplus.dev"
+      buildNumber: "1"
+    icons:
+      android:
+        imagePath: "assets/icons/dev_icon.png"
+      ios:
+        imagePath: "assets/icons/dev_icon.png"
+    colors:
+      primary: "#2196F3"
+      secondary: "#FF9800"
+
+  production:
+    app:
+      name: "MedSyncPlus"
+      bundleId: "com.medsyncplus"
+    android:
+      applicationId: "com.medsyncplus"
+      versionCode: 1
+      versionName: "0.1.0"
+    ios:
+      bundleId: "com.medsyncplus"
+      buildNumber: "1"
+    icons:
+      android:
+        imagePath: "assets/icons/prod_icon.png"
+      ios:
+        imagePath: "assets/icons/prod_icon.png"
+    colors:
+      primary: "#1976D2"
+      secondary: "#F57C00"
+
+assets:
+  - assets/images/
+  - assets/icons/
