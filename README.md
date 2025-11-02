@@ -1,5 +1,9 @@
 # MedSync+ — Smart Medicine Inventory & Donation Platform
 
+<p align="center">
+  <img src="https://drive.google.com/uc?export=view&id=1Y3EiQHGVRyEFqLbkUtNV4uOSnU_qxlpa" alt="MedSync+ Logo" width="200"/>
+</p>
+
 ![Platform](https://img.shields.io/badge/platform-Flutter-blue.svg)
 ![Backend](https://img.shields.io/badge/backend-Node.js-green.svg)
 ![Database](https://img.shields.io/badge/database-MongoDB-brightgreen.svg)
@@ -18,12 +22,6 @@ MedSync+ bridges this gap by providing an all-in-one platform for:
 - **Smart Inventory Management**: Easily track your medicines with expiry alerts.
 - **Seamless Donations**: Connect with local health posts and NGOs to donate unexpired medicines before they go to waste.
 - **Community Pharmacy Locator**: Find nearby pharmacies with specific medicines in stock.
-
-<p align="center">
-<img src="https://via.placeholder.com/800x400.png?text=MedSync+App+Showcase" alt="MedSync+ App Showcase">
-</p>
-
-*(Replace the placeholder with a GIF or screenshots of your application)*
 
 ## 🎯 Key Features
 
@@ -178,4 +176,3 @@ SOFTWARE.
 ## 📧 Contact
 
 Santosh Dahal - dev@santoshdahal.info.np
-
