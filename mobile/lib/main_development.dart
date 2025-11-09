@@ -1,3 +1,4 @@
+import 'package:medsyncplus/config/environment/flavor_config.dart';
 import 'package:medsyncplus/flavors.dart';
 
 import 'main.dart' as runner;

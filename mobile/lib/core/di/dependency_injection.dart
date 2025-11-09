@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
-import 'package:medsyncplus/core/di/dependency_injection_config.dart';
+import './dependency_injection.config.dart';
 import 'package:medsyncplus/core/network/api/api_handler.dart';
 import 'package:medsyncplus/core/network/interceptors/auth_interceptors.dart';
 import 'package:medsyncplus/core/network/interceptors/error_interceptors.dart';

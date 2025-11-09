@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:medsyncplus/features/data/models/user_model.dart';
+import 'package:medsyncplus/features/auth/data/models/user_model.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'api_handler.g.dart';

@@ -1,14 +1,21 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
-import 'package:medsyncplus/config/localization/localization_service.dart';
+import 'package:medsyncplus/features/home/domain/usecases/get_current_language.dart';
+import 'package:medsyncplus/features/home/domain/usecases/save_language.dart';
 
 part 'home_event.dart';
 part 'home_state.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
+  final GetCurrentLanguageUseCase getCurrentLanguageUseCase;
+  final SaveLanguageUseCase saveLanguageUseCase;
+
   String _currentLanguage = 'en';
 
-  HomeBloc() : super(HomeInitial()) {
+  HomeBloc({
+    required this.getCurrentLanguageUseCase,
+    required this.saveLanguageUseCase,
+  }) : super(HomeInitial()) {
     on<HomeLoadedEvent>(_onHomeLoaded);
     on<ChangeLanguageEvent>(_onChangeLanguage);
   }
@@ -19,8 +26,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(HomeLoadingState());
     try {
-      // Get saved language from SharedPreferences
-      _currentLanguage = await LocalizationService.getSavedLanguage();
+      _currentLanguage = await getCurrentLanguageUseCase();
       await Future.delayed(const Duration(milliseconds: 500));
       emit(HomeLoadedState(currentLanguage: _currentLanguage));
     } catch (e) {
@@ -34,10 +40,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     try {
       _currentLanguage = event.languageCode;
-      // Save language preference to SharedPreferences
-      await LocalizationService.saveLanguage(event.languageCode);
+      await saveLanguageUseCase(event.languageCode);
       emit(LanguageChangedState(event.languageCode));
-      // After changing language, emit loaded state with new language
       await Future.delayed(const Duration(milliseconds: 100));
       emit(HomeLoadedState(currentLanguage: _currentLanguage));
     } catch (e) {

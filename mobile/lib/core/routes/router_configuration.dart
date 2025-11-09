@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:medsyncplus/core/routes/app_routes.dart';
-import 'package:medsyncplus/features/presentation/screen/splash/splash_screen.dart';
+import 'package:medsyncplus/features/splash/presentation/pages/splash_page.dart';
 
 class RouterConfiguration {
   factory RouterConfiguration() => _instance;
@@ -18,7 +18,7 @@ class RouterConfiguration {
         parentNavigatorKey: _rootNavigatorKey,
         name: AppRoute.Splash.name,
         path: AppRoute.Splash.asPath(),
-        builder: (context, state) => const SplashScreen(),
+        builder: (context, state) => const SplashPage(),
       ),
     ],
   );

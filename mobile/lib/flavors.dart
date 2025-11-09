@@ -1,36 +1,16 @@
-import 'package:medsyncplus/config/app/app_config.dart';
-
-enum Flavor {
-  development,
-  production,
-}
+import 'package:medsyncplus/config/environment/flavor_config.dart';
 
 class F {
-  static Flavor? appFlavor;
+  static Flavor? get appFlavor => FlavorConfig.appFlavor;
+  static set appFlavor(Flavor? flavor) => FlavorConfig.appFlavor = flavor;
 
-  static String get name => appFlavor?.name ?? '';
+  static String get name => FlavorConfig.name;
 
-  static String get title {
-    switch (appFlavor) {
-      case Flavor.development:
-        return 'MedSyncPlus (Dev)';
-      case Flavor.production:
-        return 'MedSync';
-      default:
-        return 'title';
-    }
-  }
+  static String get title => FlavorConfig.title;
 
-  static String get apiBaseUrl {
-    switch (appFlavor) {
-      case Flavor.development:
-        return AppConfiguration.devApiUrl;
-      case Flavor.production:
-        return AppConfiguration.prodApiUrl;
-      default:
-        return AppConfiguration.devApiUrl;
-    }
-  }
+  static String get apiBaseUrl => FlavorConfig.apiBaseUrl;
 
-  static bool get isDevelopment => appFlavor == Flavor.development;
+  static bool get isDevelopment => FlavorConfig.isDevelopment;
+
+  static void setFlavor(Flavor flavor) => FlavorConfig.setFlavor(flavor);
 }

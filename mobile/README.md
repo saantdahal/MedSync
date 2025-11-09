@@ -188,26 +188,119 @@ mobile/
 ├── android/                    # Android-specific files
 ├── ios/                       # iOS-specific files
 ├── lib/
-│   ├── app.dart              # Main app widget
-│   ├── main.dart             # Default main entry point
+│   └── config               # App configuration
+│       └── app
+│           ├── app_config.dart
+│       └── environment
+│           ├── env_config.dart
+│           ├── flavor_config.dart
+│       └── localization
+│           ├── locale_keys.dart
+│           ├── localization_helper.dart
+│           ├── localization_service.dart
+│   └── core                 # Core functionality
+│       └── constants
+│           ├── constants.dart
+│           ├── images.dart
+│       └── di               # Dependency injection setup
+│           ├── dependency_injection.config.dart
+│           ├── dependency_injection.dart
+│       └── easy_localization
+│       └── network          # Network configuration
+│           └── api
+│               ├── api_handler.dart
+│               ├── api_handler.g.dart
+│           └── exceptions
+│               ├── api_exceptions.dart
+│           └── interceptors
+│               ├── auth_interceptors.dart
+│               ├── error_interceptors.dart
+│       └── routes           # App routing
+│           ├── app_routes.dart
+│           ├── router_configuration.dart
+│       └── services         # Core services
+│           ├── theme_service.dart
+│       └── theme            # App theming
+│           ├── button_theme.dart
+│           ├── colors.dart
+│           ├── custom_theme.dart
+│           ├── text_color.dart
+│           ├── text_style.dart
+│           ├── theme_variables.dart
+│   └── features             # Feature modules
+│       └── auth             # Authentication feature
+│           └── data         # Data layer
+│               └── mappers
+│                   ├── user_mapper.dart
+│               └── models
+│                   ├── user_model.dart
+│                   ├── user_model.g.dart
+│               └── repositories
+│                   ├── user_repository_impl.dart
+│           └── domain       # Domain layer
+│               └── entities
+│                   ├── user_entity.dart
+│               └── repositories
+│                   ├── user_repository.dart
+│               └── usecases # Business logic
+│                   ├── create_new_user.dart
+│                   ├── get_all_users.dart
+│           └── presentation # Presentation layer
+│               └── bloc
+│               └── pages
+│               └── widgets
+│       └── home             # Home feature
+│           └── data         # Data layer
+│               └── mappers
+│                   ├── language_mapper.dart
+│               └── models
+│                   ├── language_model.dart
+│               └── repositories
+│                   ├── language_repository_impl.dart
+│           └── domain       # Domain layer
+│               └── entities
+│                   ├── language_entity.dart
+│               └── repositories
+│                   ├── language_repository.dart
+│               └── usecases # Business logic
+│                   ├── get_current_language.dart
+│                   ├── save_language.dart
+│           └── presentation # Presentation layer
+│               └── bloc
+│                   ├── home_bloc.dart
+│                   ├── home_event.dart
+│                   ├── home_state.dart
+│               └── pages
+│                   ├── home_page.dart
+│               └── widgets
+│       └── splash           # Splash feature
+│           └── data         # Data layer
+│               └── mappers
+│                   ├── splash_mapper.dart
+│               └── models
+│                   ├── splash_model.dart
+│               └── repositories
+│                   ├── splash_repository_impl.dart
+│           └── domain       # Domain layer
+│               └── entities
+│                   ├── splash_entity.dart
+│               └── repositories
+│                   ├── splash_repository.dart
+│               └── usecases # Business logic
+│                   ├── load_splash.dart
+│           └── presentation # Presentation layer
+│               └── bloc
+│                   ├── splash_bloc.dart
+│                   ├── splash_event.dart
+│                   ├── splash_state.dart
+│               └── pages
+│                   ├── splash_page.dart
+│               └── widgets
+│   ├── app.dart               # Main app widget
+│   ├── flavors.dart           # Flavor configuration
 │   ├── main_development.dart  # Development flavor entry
 │   ├── main_production.dart   # Production flavor entry
-│   ├── flavors.dart          # Flavor configuration
-│   ├── config/               # App configuration
-│   │   ├── app/              # App-level config
-│   │   ├── environment/      # Environment variables
-│   │   └── localization/     # Localization setup
-│   ├── core/                 # Core functionality
-│   │   ├── constants/        # App constants
-│   │   ├── di/              # Dependency injection setup
-│   │   ├── easy_localization/ # Localization helpers
-│   │   ├── network/         # Network configuration
-│   │   ├── routes/          # App routing
-│   │   ├── services/        # Core services
-│   │   └── theme/           # App theming
-│   └── features/            # Feature modules
-│       ├── data/            # Data layer (repositories, models, APIs)
-│       └── presentation/    # Presentation layer (UI, BLoC)
+│   └── main.dart              # Default main entry point
 ├── assets/
 │   ├── icons/              # App icons
 │   ├── images/             # Image assets

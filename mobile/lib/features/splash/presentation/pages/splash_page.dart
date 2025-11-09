@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:medsyncplus/core/constants/images.dart';
-import 'package:medsyncplus/features/presentation/screen/home/home_screen.dart';
-import 'package:medsyncplus/features/presentation/screen/home/bloc/home_bloc.dart';
-import 'package:medsyncplus/features/presentation/screen/splash/bloc/splash_bloc.dart';
+import 'package:medsyncplus/core/di/dependency_injection.dart';
+import 'package:medsyncplus/features/home/presentation/pages/home_page.dart';
+import 'package:medsyncplus/features/home/presentation/bloc/home_bloc.dart';
+import 'package:medsyncplus/features/splash/presentation/bloc/splash_bloc.dart';
 
-class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+class SplashPage extends StatefulWidget {
+  const SplashPage({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  State<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
@@ -28,8 +29,8 @@ class _SplashScreenState extends State<SplashScreen> {
           Navigator.of(context).pushReplacement(
             MaterialPageRoute(
               builder: (_) => BlocProvider(
-                create: (context) => HomeBloc(),
-                child: const HomeScreen(),
+                create: (context) => getIt<HomeBloc>(),
+                child: const HomePage(),
               ),
             ),
           );

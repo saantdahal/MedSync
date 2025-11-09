@@ -4,9 +4,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:medsyncplus/core/di/dependency_injection.dart';
 import 'package:medsyncplus/core/theme/custom_theme.dart';
-import 'package:medsyncplus/features/presentation/screen/splash/bloc/splash_bloc.dart';
-import 'package:medsyncplus/features/presentation/screen/splash/splash_screen.dart';
+import 'package:medsyncplus/features/splash/presentation/bloc/splash_bloc.dart';
+import 'package:medsyncplus/features/splash/presentation/pages/splash_page.dart';
 
 class App extends StatefulWidget {
   const App({super.key});
@@ -39,8 +40,8 @@ class _AppState extends State<App> {
           locale: context.locale,
           theme: customTheme.themeData,
           home: BlocProvider(
-            create: (context) => SplashBloc(),
-            child: const SplashScreen(),
+            create: (context) => getIt<SplashBloc>(),
+            child: const SplashPage(),
           ),
         );
       },
