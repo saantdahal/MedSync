@@ -30,6 +30,38 @@ This project follows **Clean Architecture** principles with:
 - **Repository Pattern** for data layer
 - **Retrofit** for API communications
 - **Go Router** for navigation
+- **Shared/Common Layer** for reusable utilities, widgets, and extensions
+- **Comprehensive Logging & Error Handling** with custom logger and error boundaries
+- **Unit & Integration Testing** structure for robust testing
+
+### Project Structure
+
+```
+lib/
+├── app.dart                 # Main app widget
+├── main.dart                # App entry point with error handling setup
+├── config/                  # Configuration files
+├── core/                    # Core business logic
+│   ├── constants/           # App constants
+│   ├── di/                  # Dependency injection
+│   ├── network/             # Network layer
+│   ├── routes/              # App routes
+│   ├── services/            # Core services
+│   └── theme/               # Theme configuration
+├── features/                # Feature-based modules
+│   ├── auth/                # Authentication feature
+│   ├── home/                # Home feature
+│   └── splash/              # Splash screen feature
+└── shared/                  # Shared/common layer
+    ├── extensions/          # Dart extensions
+    ├── utils/               # Utility classes (logger, error handler)
+    └── widgets/             # Reusable widgets
+
+test/
+├── unit/                    # Unit tests
+├── integration/             # Integration tests
+└── widget_test.dart         # Widget tests
+```
 
 ## 📦 Key Packages Used
 
@@ -76,6 +108,7 @@ This project follows **Clean Architecture** principles with:
 - **equatable**: `^2.0.5` - Value equality
 - **signalr_netcore**: `^1.4.4` - Real-time communication
 - **json_annotation**: `^4.8.1` - JSON serialization
+- **logger**: `^2.4.0` - Logging utility
 
 ### Development Tools
 
@@ -85,6 +118,38 @@ This project follows **Clean Architecture** principles with:
 - **retrofit_generator**: `^9.1.2` - API client generator
 - **flutter_flavorizr**: `^2.2.3` - Flavor configuration
 - **flutter_launcher_icons**: `^0.14.1` - App icon generation
+
+## 🧪 Testing
+
+This project includes comprehensive testing setup with unit and integration tests.
+
+### Testing Structure
+
+- **Unit Tests** (`test/unit/`): Test individual functions, classes, and utilities
+- **Integration Tests** (`test/integration/`): Test complete app workflows and interactions
+- **Widget Tests** (`test/widget_test.dart`): Test UI components
+
+### Running Tests
+
+```bash
+# Run all tests
+flutter test
+
+# Run unit tests only
+flutter test test/unit/
+
+# Run integration tests
+flutter test test/integration/
+
+# Run with coverage
+flutter test --coverage
+```
+
+### Testing Dependencies
+
+- **flutter_test**: SDK - Flutter testing framework
+- **mockito**: `^5.4.4` - Mocking framework for unit tests
+- **integration_test**: SDK - Integration testing
 
 ## 🚀 Getting Started
 

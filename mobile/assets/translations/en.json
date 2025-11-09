@@ -47,7 +47,19 @@
     "password_mismatch": "Passwords do not match",
     "password_too_short": "Password must be at least 6 characters",
     "login_success": "Login successful",
-    "logout_success": "Logged out successfully"
+    "signup_success": "Account created successfully",
+    "logout_success": "Logged out successfully",
+    "login_failed": "Login failed",
+    "signup_failed": "Signup failed",
+    "user_not_found": "User not found",
+    "wrong_password": "Wrong password",
+    "email_already_exists": "Email already exists",
+    "weak_password": "Password is too weak",
+    "invalid_credentials": "Invalid credentials",
+    "account_disabled": "Account is disabled",
+    "verification_sent": "Verification email sent",
+    "verify_email": "Please verify your email",
+    "resend_verification": "Resend verification email"
   },
 
   "home": {
@@ -60,6 +72,14 @@
     "health_metrics": "Health Metrics",
     "upcoming": "Upcoming",
     "recent": "Recent"
+  },
+
+  "splash": {
+    "welcome": "Welcome",
+    "tagline": "Your Health, Our Priority",
+    "loading": "Initializing...",
+    "skip": "Skip",
+    "get_started": "Get Started"
   },
 
   "appointments": {

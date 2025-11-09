@@ -47,7 +47,19 @@
     "password_mismatch": "पासवर्ड मेल खाएको छैन",
     "password_too_short": "पासवर्ड कम्तिमा ६ वर्ण हुनुपर्छ",
     "login_success": "लगइन सफल",
-    "logout_success": "सफलतापूर्वक लगआउट भयो"
+    "signup_success": "खाता सफलतापूर्वक बन्यो",
+    "logout_success": "सफलतापूर्वक लगआउट भयो",
+    "login_failed": "लगइन असफल",
+    "signup_failed": "साइनअप असफल",
+    "user_not_found": "प्रयोगकर्ता भेटिएन",
+    "wrong_password": "गलत पासवर्ड",
+    "email_already_exists": "ईमेल पहिले नै अवस्थित छ",
+    "weak_password": "पासवर्ड धेरै कमजोर छ",
+    "invalid_credentials": "अवैध प्रमाणहरू",
+    "account_disabled": "खाता निष्क्रिय गरिएको छ",
+    "verification_sent": "प्रमाणीकरण ईमेल पठाइयो",
+    "verify_email": "कृपया आफ्नो ईमेल प्रमाणित गर्नुहोस्",
+    "resend_verification": "प्रमाणीकरण ईमेल पुन: पठाउनुहोस्"
   },
 
   "home": {
@@ -60,6 +72,14 @@
     "health_metrics": "स्वास्थ्य मेट्रिक्स",
     "upcoming": "आसन्न",
     "recent": "हालको"
+  },
+
+  "splash": {
+    "welcome": "स्वागत छ",
+    "tagline": "तपाईंको स्वास्थ्य, हाम्रो प्राथमिकता",
+    "loading": "सुरु गरिँदै...",
+    "skip": "छोड्नुहोस्",
+    "get_started": "सुरु गर्नुहोस्"
   },
 
   "appointments": {
