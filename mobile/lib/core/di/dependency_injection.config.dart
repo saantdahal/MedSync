@@ -23,11 +23,13 @@ import '../../features/home/domain/repositories/language_repository.dart'
     as _i456;
 import '../../features/home/domain/usecases/get_current_language.dart' as _i315;
 import '../../features/home/domain/usecases/save_language.dart' as _i321;
+import '../../features/home/presentation/bloc/home_bloc.dart' as _i202;
 import '../../features/splash/data/repositories/splash_repository_impl.dart'
     as _i554;
 import '../../features/splash/domain/repositories/splash_repository.dart'
     as _i210;
 import '../../features/splash/domain/usecases/load_splash.dart' as _i812;
+import '../../features/splash/presentation/bloc/splash_bloc.dart' as _i442;
 import '../network/api/api_handler.dart' as _i196;
 import 'dependency_injection.dart' as _i9;
 
@@ -63,6 +65,12 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i687.UserRepositoryImpl(gh<_i196.ApiHandler>()));
     gh.factory<_i812.LoadSplashUseCase>(
         () => _i812.LoadSplashUseCase(gh<_i210.SplashRepository>()));
+    gh.factory<_i202.HomeBloc>(() => _i202.HomeBloc(
+          getCurrentLanguageUseCase: gh<_i315.GetCurrentLanguageUseCase>(),
+          saveLanguageUseCase: gh<_i321.SaveLanguageUseCase>(),
+        ));
+    gh.factory<_i442.SplashBloc>(() =>
+        _i442.SplashBloc(loadSplashUseCase: gh<_i812.LoadSplashUseCase>()));
     return this;
   }
 }

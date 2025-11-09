@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:injectable/injectable.dart';
 import 'package:meta/meta.dart';
 import 'package:medsyncplus/features/home/domain/usecases/get_current_language.dart';
 import 'package:medsyncplus/features/home/domain/usecases/save_language.dart';
@@ -6,6 +7,7 @@ import 'package:medsyncplus/features/home/domain/usecases/save_language.dart';
 part 'home_event.dart';
 part 'home_state.dart';
 
+@Injectable()
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final GetCurrentLanguageUseCase getCurrentLanguageUseCase;
   final SaveLanguageUseCase saveLanguageUseCase;
