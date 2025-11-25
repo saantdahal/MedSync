@@ -1,0 +1,82 @@
+name: Deploy MedSyncPlus Backend
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  build-and-push:
+    name: Build & Push Docker Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        run: |
+          echo "${{ secrets.DOCKERHUB_PASSWORD_DEV }}" | docker login -u "${{ vars.DOCKERHUB_USERNAME }}" --password-stdin
+
+      - name: Build and Push Backend Image
+        run: |
+          docker build -t ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest -f ./backend/Dockerfile ./backend
+          docker push ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest
+
+  deploy-aws:
+    name: Deploy to AWS EC2
+    needs: build-and-push
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set AWS EC2 IP
+        run: echo "EC2_PUBLIC_IP=${{ secrets.EC2_PUBLIC_IP_DEV }}" >> $GITHUB_ENV
+
+      - name: Setup SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.EC2_SSH_KEY_DEV }}
+
+      - name: Create .env file on AWS EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ec2-user@${{ env.EC2_PUBLIC_IP }} <<EOF
+          cat > /home/ec2-user/MedSyncPlus/backend/.env <<EOL
+          NODE_ENV=${{ secrets.NODE_ENV_DEV }}
+          PORT=${{ secrets.PORT_DEV }}
+          MONGODB_URI=${{ secrets.MONGODB_URI_DEV }}
+          JWT_SECRET=${{ secrets.JWT_SECRET_DEV }}
+          JWT_EXPIRE=${{ secrets.JWT_EXPIRE_DEV }}
+          FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID_DEV }}
+          FIREBASE_CLIENT_EMAIL=${{ secrets.FIREBASE_CLIENT_EMAIL_DEV }}
+          FIREBASE_PRIVATE_KEY="${{ secrets.FIREBASE_PRIVATE_KEY_DEV }}"
+          SMTP_HOST=${{ secrets.SMTP_HOST_DEV }}
+          SMTP_PORT=${{ secrets.SMTP_PORT_DEV }}
+          SMTP_USER=${{ secrets.SMTP_USER_DEV }}
+          SMTP_PASS=${{ secrets.SMTP_PASS_DEV }}
+          EOL
+          EOF
+
+      - name: Deploy Docker containers on AWS EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ec2-user@${{ env.EC2_PUBLIC_IP }} <<EOF
+          cd /home/ec2-user/MedSyncPlus || git clone -b dev https://github.com/saantdahal/MedSyncPlus.git /home/ec2-user/MedSyncPlus && cd /home/ec2-user/MedSyncPlus
+          echo "Cleaning up Docker disk space..."
+          docker system prune -af --volumes
+
+          echo "Resetting repo to dev..."
+          git fetch origin dev
+          git reset --hard origin/dev
+
+          echo "Pulling latest Docker image..."
+          docker pull ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest
+
+          echo "Rebuilding and restarting containers..."
+          docker compose pull
+          docker compose up -d --force-recreate
+
+          echo "Deployment successful. Running containers:"
+          docker ps
+          EOF
