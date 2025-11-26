@@ -28,9 +28,11 @@ jobs:
           cache-dependency-path: admin/package-lock.json
 
       - name: Install dependencies
+        working-directory: ./admin
         run: npm ci
 
       - name: Build Next.js app
+        working-directory: ./admin
         run: npm run build
 
       - name: Install Vercel CLI
