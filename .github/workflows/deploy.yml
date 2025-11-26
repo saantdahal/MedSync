@@ -39,44 +39,44 @@ jobs:
       - name: Create .env on EC2
         run: |
           ssh -o StrictHostKeyChecking=no ec2-user@${{ secrets.EC2_PUBLIC_IP }} << 'EOF'
-cat > /home/ec2-user/MedSyncPlus/backend/.env << 'EOL'
-NODE_ENV=${{ secrets.NODE_ENV }}
-PORT=${{ secrets.PORT }}
-MONGODB_URI=${{ secrets.MONGODB_URI }}
-JWT_SECRET=${{ secrets.JWT_SECRET }}
-JWT_EXPIRE=${{ secrets.JWT_EXPIRE }}
-FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID }}
-FIREBASE_CLIENT_EMAIL=${{ secrets.FIREBASE_CLIENT_EMAIL }}
-FIREBASE_PRIVATE_KEY="${{ secrets.FIREBASE_PRIVATE_KEY }}"
-SMTP_HOST=${{ secrets.SMTP_HOST }}
-SMTP_PORT=${{ secrets.SMTP_PORT }}
-SMTP_USER=${{ secrets.SMTP_USER }}
-SMTP_PASS=${{ secrets.SMTP_PASS }}
-EOL
-EOF
+          cat > /home/ec2-user/MedSyncPlus/backend/.env << 'EOL'
+          NODE_ENV=${{ secrets.NODE_ENV }}
+          PORT=${{ secrets.PORT }}
+          MONGODB_URI=${{ secrets.MONGODB_URI }}
+          JWT_SECRET=${{ secrets.JWT_SECRET }}
+          JWT_EXPIRE=${{ secrets.JWT_EXPIRE }}
+          FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_CLIENT_EMAIL=${{ secrets.FIREBASE_CLIENT_EMAIL }}
+          FIREBASE_PRIVATE_KEY="${{ secrets.FIREBASE_PRIVATE_KEY }}"
+          SMTP_HOST=${{ secrets.SMTP_HOST }}
+          SMTP_PORT=${{ secrets.SMTP_PORT }}
+          SMTP_USER=${{ secrets.SMTP_USER }}
+          SMTP_PASS=${{ secrets.SMTP_PASS }}
+          EOL
+          EOF
 
       - name: Deploy Docker containers on AWS EC2
         run: |
           ssh -o StrictHostKeyChecking=no ec2-user@${{ secrets.EC2_PUBLIC_IP }} << 'EOF'
-cd /home/ec2-user/MedSyncPlus || git clone -b dev https://github.com/saantdahal/MedSyncPlus.git /home/ec2-user/MedSyncPlus && cd /home/ec2-user/MedSyncPlus
+          cd /home/ec2-user/MedSyncPlus || git clone -b dev https://github.com/saantdahal/MedSyncPlus.git /home/ec2-user/MedSyncPlus && cd /home/ec2-user/MedSyncPlus
 
-echo "Cleaning up Docker disk space..."
-docker system prune -af --volumes
-
-echo "Updating repository..."
-git fetch origin dev
-git reset --hard origin/dev
-
-echo "Pulling latest backend image..."
-docker pull ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest
-
-echo "Rebuilding and restarting containers..."
-docker compose pull
-docker compose up -d --force-recreate
-
-echo "Running containers:"
-docker ps
-EOF
+          echo "Cleaning up Docker disk space..."
+          docker system prune -af --volumes
+          
+          echo "Updating repository..."
+          git fetch origin dev
+          git reset --hard origin/dev
+          
+          echo "Pulling latest backend image..."
+          docker pull ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest
+          
+          echo "Rebuilding and restarting containers..."
+          docker compose pull
+          docker compose up -d --force-recreate
+          
+          echo "Running containers:"
+          docker ps
+          EOF
 
 
 
