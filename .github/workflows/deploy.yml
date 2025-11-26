@@ -39,7 +39,7 @@ jobs:
       - name: Create .env on EC2
         run: |
           ssh -o StrictHostKeyChecking=no ec2-user@${{ secrets.EC2_PUBLIC_IP }} << 'EOF'
-          cat > /home/ec2-user/MedSyncPlus/backend/.env << 'EOL'
+          cat > /home/ubuntu/MedSyncPlus/backend/.env << 'EOL'
           NODE_ENV=${{ secrets.NODE_ENV }}
           PORT=${{ secrets.PORT }}
           MONGODB_URI=${{ secrets.MONGODB_URI }}
@@ -58,7 +58,8 @@ jobs:
       - name: Deploy Docker containers on AWS EC2
         run: |
           ssh -o StrictHostKeyChecking=no ec2-user@${{ secrets.EC2_PUBLIC_IP }} << 'EOF'
-          cd /home/ec2-user/MedSyncPlus || git clone -b dev https://github.com/saantdahal/MedSyncPlus.git /home/ec2-user/MedSyncPlus && cd /home/ec2-user/MedSyncPlus
+          cd /home/ec2-user/MedSyncPlus || git clone -b dev https://github.com/saantdahal/MedSyncPlus.git /home/ubuntu/MedSyncPlus/backend && cd /home/ubuntu/MedSyncPlus/backend
+
 
           echo "Cleaning up Docker disk space..."
           docker system prune -af --volumes
