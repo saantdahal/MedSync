@@ -31,51 +31,134 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set AWS EC2 IP
-        run: echo "EC2_PUBLIC_IP=${{ secrets.EC2_PUBLIC_IP }}" >> $GITHUB_ENV
-
-      - name: Setup SSH Agent
+      - name: Start SSH Agent & Add Key
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
 
-      - name: Create .env file on AWS EC2
+      - name: Create .env on EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ec2-user@${{ env.EC2_PUBLIC_IP }} <<EOF
-          cat > /home/ec2-user/MedSyncPlus/backend/.env <<EOL
-          NODE_ENV=${{ secrets.NODE_ENV }}
-          PORT=${{ secrets.PORT }}
-          MONGODB_URI=${{ secrets.MONGODB_URI }}
-          JWT_SECRET=${{ secrets.JWT_SECRET }}
-          JWT_EXPIRE=${{ secrets.JWT_EXPIRE }}
-          FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID }}
-          FIREBASE_CLIENT_EMAIL=${{ secrets.FIREBASE_CLIENT_EMAIL }}
-          FIREBASE_PRIVATE_KEY="${{ secrets.FIREBASE_PRIVATE_KEY }}"
-          SMTP_HOST=${{ secrets.SMTP_HOST }}
-          SMTP_PORT=${{ secrets.SMTP_PORT }}
-          SMTP_USER=${{ secrets.SMTP_USER }}
-          SMTP_PASS=${{ secrets.SMTP_PASS }}
-          EOL
-          EOF
+          ssh -o StrictHostKeyChecking=no ec2-user@${{ secrets.EC2_PUBLIC_IP }} << 'EOF'
+cat > /home/ec2-user/MedSyncPlus/backend/.env << 'EOL'
+NODE_ENV=${{ secrets.NODE_ENV }}
+PORT=${{ secrets.PORT }}
+MONGODB_URI=${{ secrets.MONGODB_URI }}
+JWT_SECRET=${{ secrets.JWT_SECRET }}
+JWT_EXPIRE=${{ secrets.JWT_EXPIRE }}
+FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID }}
+FIREBASE_CLIENT_EMAIL=${{ secrets.FIREBASE_CLIENT_EMAIL }}
+FIREBASE_PRIVATE_KEY="${{ secrets.FIREBASE_PRIVATE_KEY }}"
+SMTP_HOST=${{ secrets.SMTP_HOST }}
+SMTP_PORT=${{ secrets.SMTP_PORT }}
+SMTP_USER=${{ secrets.SMTP_USER }}
+SMTP_PASS=${{ secrets.SMTP_PASS }}
+EOL
+EOF
 
       - name: Deploy Docker containers on AWS EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ec2-user@${{ env.EC2_PUBLIC_IP }} <<EOF
-          cd /home/ec2-user/MedSyncPlus || git clone -b dev https://github.com/saantdahal/MedSyncPlus.git /home/ec2-user/MedSyncPlus && cd /home/ec2-user/MedSyncPlus
-          echo "Cleaning up Docker disk space..."
-          docker system prune -af --volumes
+          ssh -o StrictHostKeyChecking=no ec2-user@${{ secrets.EC2_PUBLIC_IP }} << 'EOF'
+cd /home/ec2-user/MedSyncPlus || git clone -b dev https://github.com/saantdahal/MedSyncPlus.git /home/ec2-user/MedSyncPlus && cd /home/ec2-user/MedSyncPlus
 
-          echo "Resetting repo to dev..."
-          git fetch origin dev
-          git reset --hard origin/dev
+echo "Cleaning up Docker disk space..."
+docker system prune -af --volumes
 
-          echo "Pulling latest Docker image..."
-          docker pull ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest
+echo "Updating repository..."
+git fetch origin dev
+git reset --hard origin/dev
 
-          echo "Rebuilding and restarting containers..."
-          docker compose pull
-          docker compose up -d --force-recreate
+echo "Pulling latest backend image..."
+docker pull ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest
 
-          echo "Deployment successful. Running containers:"
-          docker ps
-          EOF
+echo "Rebuilding and restarting containers..."
+docker compose pull
+docker compose up -d --force-recreate
+
+echo "Running containers:"
+docker ps
+EOF
+
+
+
+
+# name: Deploy MedSyncPlus Backend
+# on:
+#   push:
+#     branches:
+#       - dev
+
+# jobs:
+#   build-and-push:
+#     name: Build & Push Docker Images
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout Code
+#         uses: actions/checkout@v4
+
+#       - name: Log in to Docker Hub
+#         run: |
+#           echo "${{ secrets.DOCKERHUB_PASSWORD }}" | docker login -u "${{ vars.DOCKERHUB_USERNAME }}" --password-stdin
+
+#       - name: Build and Push Backend Image
+#         run: |
+#           docker build -t ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest -f ./backend/Dockerfile ./backend
+#           docker push ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest
+
+#   deploy-aws:
+#     name: Deploy to AWS EC2
+#     needs: build-and-push
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout Code
+#         uses: actions/checkout@v4
+
+#       - name: Set AWS EC2 IP
+#         run: echo "EC2_PUBLIC_IP=${{ secrets.EC2_PUBLIC_IP }}" >> $GITHUB_ENV
+
+#       - name: Setup SSH Agent
+#         uses: webfactory/ssh-agent@v0.9.0
+#         with:
+#           ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
+
+#       - name: Create .env file on AWS EC2
+#         run: |
+#           ssh -o StrictHostKeyChecking=no ec2-user@${{ env.EC2_PUBLIC_IP }} <<EOF
+#           cat > /home/ec2-user/MedSyncPlus/backend/.env <<EOL
+#           NODE_ENV=${{ secrets.NODE_ENV }}
+#           PORT=${{ secrets.PORT }}
+#           MONGODB_URI=${{ secrets.MONGODB_URI }}
+#           JWT_SECRET=${{ secrets.JWT_SECRET }}
+#           JWT_EXPIRE=${{ secrets.JWT_EXPIRE }}
+#           FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID }}
+#           FIREBASE_CLIENT_EMAIL=${{ secrets.FIREBASE_CLIENT_EMAIL }}
+#           FIREBASE_PRIVATE_KEY="${{ secrets.FIREBASE_PRIVATE_KEY }}"
+#           SMTP_HOST=${{ secrets.SMTP_HOST }}
+#           SMTP_PORT=${{ secrets.SMTP_PORT }}
+#           SMTP_USER=${{ secrets.SMTP_USER }}
+#           SMTP_PASS=${{ secrets.SMTP_PASS }}
+#           EOL
+#           EOF
+
+#       - name: Deploy Docker containers on AWS EC2
+#         run: |
+#           ssh -o StrictHostKeyChecking=no ec2-user@${{ env.EC2_PUBLIC_IP }} <<EOF
+#           cd /home/ec2-user/MedSyncPlus || git clone -b dev https://github.com/saantdahal/MedSyncPlus.git /home/ec2-user/MedSyncPlus && cd /home/ec2-user/MedSyncPlus
+#           echo "Cleaning up Docker disk space..."
+#           docker system prune -af --volumes
+
+#           echo "Resetting repo to dev..."
+#           git fetch origin dev
+#           git reset --hard origin/dev
+
+#           echo "Pulling latest Docker image..."
+#           docker pull ${{ vars.DOCKERHUB_USERNAME }}/medsyncplus-backend:latest
+
+#           echo "Rebuilding and restarting containers..."
+#           docker compose pull
+#           docker compose up -d --force-recreate
+
+#           echo "Deployment successful. Running containers:"
+#           docker ps
+#           EOF
