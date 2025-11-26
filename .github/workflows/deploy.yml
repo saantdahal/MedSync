@@ -1,5 +1,4 @@
 name: Deploy MedSyncPlus Backend
-
 on:
   push:
     branches:
