@@ -32,29 +32,29 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set AWS EC2 IP
-        run: echo "EC2_PUBLIC_IP=${{ secrets.EC2_PUBLIC_IP_DEV }}" >> $GITHUB_ENV
+        run: echo "EC2_PUBLIC_IP=${{ secrets.EC2_PUBLIC_IP }}" >> $GITHUB_ENV
 
       - name: Setup SSH Agent
         uses: webfactory/ssh-agent@v0.9.0
         with:
-          ssh-private-key: ${{ secrets.EC2_SSH_KEY_DEV }}
+          ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
 
       - name: Create .env file on AWS EC2
         run: |
           ssh -o StrictHostKeyChecking=no ec2-user@${{ env.EC2_PUBLIC_IP }} <<EOF
           cat > /home/ec2-user/MedSyncPlus/backend/.env <<EOL
-          NODE_ENV=${{ secrets.NODE_ENV_DEV }}
-          PORT=${{ secrets.PORT_DEV }}
-          MONGODB_URI=${{ secrets.MONGODB_URI_DEV }}
-          JWT_SECRET=${{ secrets.JWT_SECRET_DEV }}
-          JWT_EXPIRE=${{ secrets.JWT_EXPIRE_DEV }}
-          FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID_DEV }}
-          FIREBASE_CLIENT_EMAIL=${{ secrets.FIREBASE_CLIENT_EMAIL_DEV }}
-          FIREBASE_PRIVATE_KEY="${{ secrets.FIREBASE_PRIVATE_KEY_DEV }}"
-          SMTP_HOST=${{ secrets.SMTP_HOST_DEV }}
-          SMTP_PORT=${{ secrets.SMTP_PORT_DEV }}
-          SMTP_USER=${{ secrets.SMTP_USER_DEV }}
-          SMTP_PASS=${{ secrets.SMTP_PASS_DEV }}
+          NODE_ENV=${{ secrets.NODE_ENV }}
+          PORT=${{ secrets.PORT }}
+          MONGODB_URI=${{ secrets.MONGODB_URI }}
+          JWT_SECRET=${{ secrets.JWT_SECRET }}
+          JWT_EXPIRE=${{ secrets.JWT_EXPIRE }}
+          FIREBASE_PROJECT_ID=${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_CLIENT_EMAIL=${{ secrets.FIREBASE_CLIENT_EMAIL }}
+          FIREBASE_PRIVATE_KEY="${{ secrets.FIREBASE_PRIVATE_KEY }}"
+          SMTP_HOST=${{ secrets.SMTP_HOST }}
+          SMTP_PORT=${{ secrets.SMTP_PORT }}
+          SMTP_USER=${{ secrets.SMTP_USER }}
+          SMTP_PASS=${{ secrets.SMTP_PASS }}
           EOL
           EOF
 
