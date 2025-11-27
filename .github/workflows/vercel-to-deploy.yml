@@ -1,50 +1,33 @@
-name: Deploy Admin to Vercel
+name: Deploy to Vercel
+
 on:
   push:
     branches:
-      - dev
-
-permissions:
-  contents: read
-  deployments: write
+      - "dev"
 
 jobs:
-  deploy:
-    name: Vercel Production Deployment
+  Deploy-Preview:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./
-
+    permissions: # 👈 add this block
+      contents: write
+      deployments: write
     steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v3
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
         with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: admin/package-lock.json
-
-      - name: Install dependencies
-        working-directory: ./admin
-        run: npm ci
-
-      - name: Build Next.js app
-        working-directory: ./admin
-        run: npm run build
+          node-version: "22"
 
       - name: Install Vercel CLI
         run: npm install -g vercel
 
-      - name: Deploy to Vercel (Production)
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: |
-          vercel link --yes --token=$VERCEL_TOKEN --scope=$VERCEL_ORG_ID --project=$VERCEL_PROJECT_ID --cwd=./admin
-          vercel pull --yes --environment=production --token=$VERCEL_TOKEN --cwd=./admin
-          vercel build --prod --token=$VERCEL_TOKEN --cwd=./admin
-          vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN --cwd=./admin
+      - name: Deploy to Vercel Action
+        uses: BetaHuhn/deploy-to-vercel-action@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          vercel_token: ${{ secrets.VERCEL_TOKEN }}
+          vercel_org_id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel_project_id: ${{ secrets.VERCEL_PROJECT_ID }}
+          working_directory: ./admin
